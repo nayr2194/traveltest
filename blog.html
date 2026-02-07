@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog - Tips, Guides & Inspiration | Travelwaygo</title>
+    <meta name="description" content="Read the latest travel tips, destination guides, and OFW resources. Get inspired for your next adventure with Travelwaygo's travel blog.">
+    <meta name="keywords" content="travel blog, travel tips, destination guides, OFW resources, travel inspiration">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://travelwaygo.com/blog.html">
+    <meta property="og:title" content="Travel Blog - Tips, Guides & Inspiration | Travelwaygo">
+    <meta property="og:description" content="Read the latest travel tips, destination guides, and OFW resources.">
+    <meta property="og:image" content="/assets/img/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { 
+                extend: { 
+                    colors: { 
+                        brand: { 
+                            900: '#003580', 
+                            800: '#004494',
+                            700: '#004CB3', 
+                            600: '#005cc8',
+                            500: '#0071EB',
+                            400: '#4d9ef5',
+                            accent: '#feba02',
+                            'accent-hover': '#e5a702'
+                        } 
+                    }, 
+                    fontFamily: { 
+                        sans: ['Inter', 'system-ui', 'sans-serif'] 
+                    } 
+                } 
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="font-sans bg-gray-50 flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header class="bg-brand-900 text-white py-3 sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="h-8 w-8 bg-white text-brand-900 flex items-center justify-center font-bold rounded hidden">TW</div>
+                <span class="font-bold text-xl tracking-tight hidden sm:block">Travelwaygo</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Flights</a>
+                <a href="hotels.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Hotels</a>
+                <a href="deals.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Deals</a>
+                <a href="blog.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Blog</a>
+                <a href="contact.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Contact</a>
+                <a href="download.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Download App</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="regionBtn" onclick="toggleRegionModal()" class="flex items-center gap-2 hover:bg-brand-700 px-3 py-2 rounded transition text-sm font-medium bg-brand-800">
+                    🇵🇭 PHP
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden text-2xl p-1 hover:bg-brand-700 rounded">☰</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-800 px-4 py-4 space-y-2">
+            <a href="index.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Flights</a>
+            <a href="hotels.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Hotels</a>
+            <a href="deals.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Deals</a>
+            <a href="blog.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Blog</a>
+            <a href="contact.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Contact</a>
+            <a href="download.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Download App</a>
+        </div>
+    </header>
+
+    <!-- Blog Header -->
+    <section class="bg-brand-900 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Travelwaygo Blog</h1>
+            <p class="text-white/80 text-lg max-w-2xl mx-auto">Travel tips, destination guides, and resources for OFWs and travelers.</p>
+        </div>
+    </section>
+
+    <!-- Blog Categories -->
+    <section class="bg-white border-b border-gray-200">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-wrap justify-center gap-2">
+                <a href="#" class="px-4 py-2 bg-brand-100 text-brand-700 rounded-full text-sm font-medium hover:bg-brand-200 transition">All</a>
+                <a href="#" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition">Destinations</a>
+                <a href="#" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition">Travel Tips</a>
+                <a href="#" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition">OFW Resources</a>
+                <a href="#" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200 transition">Routes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div id="blog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Blog posts rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-2xl text-center">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Subscribe to Our Newsletter</h2>
+            <p class="text-gray-600 mb-6">Get the latest travel tips and exclusive deals delivered to your inbox.</p>
+            <form class="flex flex-col sm:flex-row gap-3">
+                <input type="email" placeholder="Enter your email" class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                <button type="button" onclick="alert('Thank you for subscribing!')" class="bg-brand-900 hover:bg-brand-800 text-white px-6 py-3 rounded-lg font-medium transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t border-gray-200 pt-12 pb-6 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="footer-column">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'">
+                        <span class="font-bold text-brand-900 text-xl">Travelwaygo</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Your trusted travel search companion, connecting travelers to the best global deals.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Quick Links
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="index.html" class="hover:text-brand-700 transition">Flights</a></li>
+                        <li><a href="hotels.html" class="hover:text-brand-700 transition">Hotels</a></li>
+                        <li><a href="deals.html" class="hover:text-brand-700 transition">Deals</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-700 transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Legal
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="privacy.html" class="hover:text-brand-700 transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-brand-700 transition">Terms of Service</a></li>
+                        <li><a href="disclaimer.html" class="hover:text-brand-700 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        OFW Resources
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="blog-post.html?slug=ofw-guide-dubai" class="hover:text-brand-700 transition">OFW Travel Guide</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-700 transition">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 text-center">
+                <p class="text-sm text-gray-500">© 2025 Travelwaygo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Regional Settings Modal -->
+    <div id="regionModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <button onclick="toggleRegionModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 text-2xl leading-none">×</button>
+            <h2 class="text-xl font-bold mb-6">Regional Settings</h2>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Currency</label>
+                <div class="relative">
+                    <input type="text" id="currencyInput" placeholder="Search currency..." onkeyup="filterDropdown('currencyInput', 'currencyList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="currencyList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Country/Region</label>
+                <div class="relative">
+                    <input type="text" id="countryInput" placeholder="Search country..." onkeyup="filterDropdown('countryInput', 'countryList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="countryList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                    </ul>
+                </div>
+            </div>
+            
+            <button onclick="saveSettings()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-lg transition">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/deals-data.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

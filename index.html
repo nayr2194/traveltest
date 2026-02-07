@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travelwaygo - Find Better Flight Deals Faster</title>
+    <meta name="description" content="Compare flight deals from top airlines. Travelwaygo helps OFWs and travelers find the best prices on flights from Middle East to Philippines and beyond.">
+    <meta name="keywords" content="flight deals, cheap flights, OFW travel, Philippines flights, Middle East flights, travel booking">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://travelwaygo.com">
+    <meta property="og:title" content="Travelwaygo - Find Better Flight Deals Faster">
+    <meta property="og:description" content="Compare flight deals from top airlines. Best prices for OFWs and travelers.">
+    <meta property="og:image" content="/assets/img/og-image.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://travelwaygo.com">
+    <meta property="twitter:title" content="Travelwaygo - Find Better Flight Deals Faster">
+    <meta property="twitter:description" content="Compare flight deals from top airlines. Best prices for OFWs and travelers.">
+    <meta property="twitter:image" content="/assets/img/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { 
+                extend: { 
+                    colors: { 
+                        brand: { 
+                            900: '#003580', 
+                            800: '#004494',
+                            700: '#004CB3', 
+                            600: '#005cc8',
+                            500: '#0071EB',
+                            400: '#4d9ef5',
+                            accent: '#feba02',
+                            'accent-hover': '#e5a702'
+                        } 
+                    }, 
+                    fontFamily: { 
+                        sans: ['Inter', 'system-ui', 'sans-serif'] 
+                    } 
+                } 
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <!-- Google Analytics Placeholder - Replace with your GA code -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    -->
+</head>
+<body class="font-sans bg-gray-50 flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header class="bg-brand-900 text-white py-3 sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="h-8 w-8 bg-white text-brand-900 flex items-center justify-center font-bold rounded hidden">TW</div>
+                <span class="font-bold text-xl tracking-tight hidden sm:block">Travelwaygo</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Flights</a>
+                <a href="hotels.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Hotels</a>
+                <a href="deals.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Deals</a>
+                <a href="blog.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Blog</a>
+                <a href="contact.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Contact</a>
+                <a href="download.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Download App</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="regionBtn" onclick="toggleRegionModal()" class="flex items-center gap-2 hover:bg-brand-700 px-3 py-2 rounded transition text-sm font-medium bg-brand-800">
+                    🇵🇭 PHP
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden text-2xl p-1 hover:bg-brand-700 rounded">☰</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-800 px-4 py-4 space-y-2">
+            <a href="index.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Flights</a>
+            <a href="hotels.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Hotels</a>
+            <a href="deals.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Deals</a>
+            <a href="blog.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Blog</a>
+            <a href="contact.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Contact</a>
+            <a href="download.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Download App</a>
+        </div>
+    </header>
+
+    <!-- Hero Section with Real Image -->
+    <section class="relative h-[500px] md:h-[450px]">
+        <img src="/assets/img/hero-flights.jpg" alt="Travel the world with Travelwaygo" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1600&h=500&fit=crop'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+        
+        <div class="absolute inset-0 flex flex-col justify-end pb-8 md:pb-12">
+            <div class="container mx-auto px-4">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-2 text-shadow">Find better flight deals faster</h1>
+                <p class="text-white/90 text-lg mb-6 max-w-2xl">Compare prices from top airlines and book with confidence. OFW-friendly service with transparent pricing.</p>
+                
+                <!-- Search Form -->
+                <div class="bg-white rounded-xl shadow-2xl p-4 md:p-6 max-w-5xl">
+                    <form id="flightSearchForm" class="space-y-4">
+                        <!-- Trip Type Toggle -->
+                        <div class="trip-type-toggle inline-flex">
+                            <button type="button" id="oneWayBtn" class="trip-type-btn active">One-way</button>
+                            <button type="button" id="roundTripBtn" class="trip-type-btn">Round-trip</button>
+                        </div>
+                        
+                        <!-- Search Fields -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                            <div class="md:col-span-3 relative">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">From</label>
+                                <input type="text" id="fromInput" name="from" placeholder="City or airport" class="search-input w-full" required>
+                            </div>
+                            
+                            <div class="md:col-span-1 flex justify-center md:pb-2">
+                                <button type="button" onclick="swapLocations()" class="swap-btn" title="Swap locations">⇄</button>
+                            </div>
+                            
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">To</label>
+                                <input type="text" id="toInput" name="to" placeholder="City or airport" class="search-input w-full" required>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Depart</label>
+                                <input type="date" name="depart" class="search-input w-full" required>
+                            </div>
+                            
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-gray-600 mb-1 uppercase tracking-wide">Return</label>
+                                <input type="date" id="returnDate" name="return" class="search-input w-full opacity-50" disabled>
+                            </div>
+                            
+                            <div class="md:col-span-1">
+                                <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accent-hover text-brand-900 font-bold py-3 px-4 rounded-lg transition flex items-center justify-center">
+                                    <span class="hidden md:inline">→</span>
+                                    <span class="md:hidden">Search</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional Options -->
+                        <div class="flex flex-wrap items-center gap-4 text-sm">
+                            <div class="relative">
+                                <select name="travelers" class="appearance-none bg-gray-100 border-0 rounded-lg px-3 py-2 pr-8 font-medium cursor-pointer hover:bg-gray-200 transition">
+                                    <option value="1">1 Traveler</option>
+                                    <option value="2">2 Travelers</option>
+                                    <option value="3">3 Travelers</option>
+                                    <option value="4">4+ Travelers</option>
+                                </select>
+                                <span class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">▼</span>
+                            </div>
+                            
+                            <div class="relative">
+                                <select name="cabin" class="appearance-none bg-gray-100 border-0 rounded-lg px-3 py-2 pr-8 font-medium cursor-pointer hover:bg-gray-200 transition">
+                                    <option value="economy">Economy</option>
+                                    <option value="premium">Premium Economy</option>
+                                    <option value="business">Business</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                                <span class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none">▼</span>
+                            </div>
+                            
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" name="nonstop" class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500">
+                                <span class="text-gray-700">Non-stop only</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Row -->
+    <section class="bg-white py-12 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                <div class="flex items-start gap-4">
+                    <div class="benefit-icon flex-shrink-0">🌍</div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Global Coverage</h3>
+                        <p class="text-sm text-gray-600">Search flights from 500+ airlines worldwide</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="benefit-icon flex-shrink-0">⚡</div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Quick & Easy</h3>
+                        <p class="text-sm text-gray-600">Compare prices in seconds, book in minutes</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="benefit-icon flex-shrink-0">👷</div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">OFW Friendly</h3>
+                        <p class="text-sm text-gray-600">Special deals for Overseas Filipino Workers</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="benefit-icon flex-shrink-0">🔒</div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 mb-1">Transparent & Secure</h3>
+                        <p class="text-sm text-gray-600">No hidden fees, secure booking process</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Carousel -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Special Promotions</h2>
+            <div id="promoCarousel" class="promo-carousel no-scrollbar">
+                <div class="promo-card bg-white">
+                    <img src="/assets/img/promo-1.jpg" alt="Promotion 1" class="w-full h-48 object-cover" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&h=400&fit=crop'">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Early Bird Special</h3>
+                        <p class="text-gray-600 text-sm mb-3">Book 60 days in advance and save up to 30% on selected routes.</p>
+                        <a href="deals.html" class="inline-block bg-brand-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition">View Deals</a>
+                    </div>
+                </div>
+                <div class="promo-card bg-white">
+                    <img src="/assets/img/promo-2.jpg" alt="Promotion 2" class="w-full h-48 object-cover" onerror="this.src='https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&h=400&fit=crop'">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">OFW Homecoming</h3>
+                        <p class="text-gray-600 text-sm mb-3">Special rates for Middle East to Philippines routes this season.</p>
+                        <a href="deals.html" class="inline-block bg-brand-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition">View Deals</a>
+                    </div>
+                </div>
+                <div class="promo-card bg-white">
+                    <img src="/assets/img/promo-3.jpg" alt="Promotion 3" class="w-full h-48 object-cover" onerror="this.src='https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop'">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-2">Family Bundle</h3>
+                        <p class="text-gray-600 text-sm mb-3">Group bookings for 4+ passengers get extra baggage allowance.</p>
+                        <a href="deals.html" class="inline-block bg-brand-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Deals Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Flight Deals</h2>
+                <a href="deals.html?type=flights" class="text-brand-600 hover:text-brand-800 font-medium">View all →</a>
+            </div>
+            <div id="flight-deals-container" class="deals-grid">
+                <!-- Deals rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Frequently Asked Questions</h2>
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="space-y-4">
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>How does Travelwaygo work?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">Travelwaygo compares flight and hotel prices from multiple booking providers. When you find a deal you like, we redirect you to the provider's website to complete your booking securely.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>Are the prices shown real-time?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">Yes, our prices are updated regularly. However, prices can change quickly due to demand. The final price is confirmed when you complete your booking on the provider's site.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>Can I book directly on Travelwaygo?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">Travelwaygo is a search and comparison platform. We don't process bookings directly. When you click "View deal," you'll complete your booking with our trusted partner providers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>What about refunds and cancellations?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">Refund and cancellation policies depend on the airline or hotel provider and the fare type you selected. Please check the specific terms during booking and contact the provider directly for changes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>Do you charge any fees?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">No, Travelwaygo is completely free for travelers. We earn a small commission from our partners when you book through our links, at no extra cost to you.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-lg">
+                        <button class="faq-question px-4 py-4">
+                            <span>How can I contact support?</span>
+                            <span class="faq-icon">▼</span>
+                        </button>
+                        <div class="faq-answer px-4">
+                            <p class="text-gray-600 pb-4">For booking assistance, visit our <a href="contact.html" class="text-brand-600 hover:underline">Contact page</a>. For issues with existing bookings, please contact the provider directly as we don't have access to their systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Promo Block -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="app-promo p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-3xl font-bold mb-4">Travel smarter. Download the app.</h2>
+                    <p class="text-white/90 mb-6 text-lg">Get exclusive mobile deals, real-time price alerts, and manage your bookings on the go.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition">
+                            <span class="text-2xl">🍎</span>
+                            <div class="text-left">
+                                <div class="text-xs">Download on the</div>
+                                <div class="font-semibold">App Store</div>
+                            </div>
+                        </a>
+                        <a href="#" class="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition">
+                            <span class="text-2xl">🤖</span>
+                            <div class="text-left">
+                                <div class="text-xs">Get it on</div>
+                                <div class="font-semibold">Google Play</div>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="text-white/60 text-sm mt-4">Coming soon to iOS and Android</p>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <img src="/assets/img/app-phone.png" alt="Travelwaygo App" class="max-w-[250px] md:max-w-[300px] drop-shadow-2xl" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22400%22%3E%3Crect width=%22300%22 height=%22400%22 fill=%22%23ffffff%22 rx=%2220%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22%23003580%22 font-size=%2220%22 font-weight=%22bold%22%3ETravelwaygo%3C/text%3E%3Ctext x=%2250%25%22 y=%2258%25%22 text-anchor=%22middle%22 fill=%22%236b7280%22 font-size=%2214%22%3EApp Preview%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t border-gray-200 pt-12 pb-6 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="footer-column">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'">
+                        <span class="font-bold text-brand-900 text-xl">Travelwaygo</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Your trusted travel search companion, connecting travelers to the best global deals.</p>
+                    <p class="text-xs text-gray-500">Travelwaygo provides flight and hotel search and booking assistance only. Prices and availability come from third-party providers.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Quick Links
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="index.html" class="hover:text-brand-700 transition">Flights</a></li>
+                        <li><a href="hotels.html" class="hover:text-brand-700 transition">Hotels</a></li>
+                        <li><a href="deals.html" class="hover:text-brand-700 transition">Deals</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-700 transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Legal
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="privacy.html" class="hover:text-brand-700 transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-brand-700 transition">Terms of Service</a></li>
+                        <li><a href="disclaimer.html" class="hover:text-brand-700 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        OFW Resources
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="blog-post.html?slug=ofw-guide-dubai" class="hover:text-brand-700 transition">OFW Travel Guide</a></li>
+                        <li><a href="blog-post.html?slug=balikbayan-box-guide" class="hover:text-brand-700 transition">Balikbayan Box Tips</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-700 transition">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 text-center">
+                <p class="text-sm text-gray-500">© 2025 Travelwaygo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Regional Settings Modal -->
+    <div id="regionModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <button onclick="toggleRegionModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 text-2xl leading-none">×</button>
+            <h2 class="text-xl font-bold mb-6">Regional Settings</h2>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Currency</label>
+                <div class="relative">
+                    <input type="text" id="currencyInput" placeholder="Search currency..." onkeyup="filterDropdown('currencyInput', 'currencyList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="currencyList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                        <!-- Populated by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Country/Region</label>
+                <div class="relative">
+                    <input type="text" id="countryInput" placeholder="Search country..." onkeyup="filterDropdown('countryInput', 'countryList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="countryList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                        <!-- Populated by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+            
+            <button onclick="saveSettings()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-lg transition">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/deals-data.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

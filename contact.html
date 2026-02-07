@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Travelwaygo Support</title>
+    <meta name="description" content="Get in touch with Travelwaygo. We're here to help with booking assistance, price inquiries, partnerships, and technical support.">
+    <meta name="keywords" content="contact travelwaygo, customer support, booking help, travel assistance">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://travelwaygo.com/contact.html">
+    <meta property="og:title" content="Contact Us - Travelwaygo Support">
+    <meta property="og:description" content="Get in touch with Travelwaygo for booking assistance and support.">
+    <meta property="og:image" content="/assets/img/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { 
+                extend: { 
+                    colors: { 
+                        brand: { 
+                            900: '#003580', 
+                            800: '#004494',
+                            700: '#004CB3', 
+                            600: '#005cc8',
+                            500: '#0071EB',
+                            400: '#4d9ef5',
+                            accent: '#feba02',
+                            'accent-hover': '#e5a702'
+                        } 
+                    }, 
+                    fontFamily: { 
+                        sans: ['Inter', 'system-ui', 'sans-serif'] 
+                    } 
+                } 
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="font-sans bg-gray-50 flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header class="bg-brand-900 text-white py-3 sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="h-8 w-8 bg-white text-brand-900 flex items-center justify-center font-bold rounded hidden">TW</div>
+                <span class="font-bold text-xl tracking-tight hidden sm:block">Travelwaygo</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="index.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Flights</a>
+                <a href="hotels.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Hotels</a>
+                <a href="deals.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Deals</a>
+                <a href="blog.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Blog</a>
+                <a href="contact.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Contact</a>
+                <a href="download.html" class="hover:bg-brand-700 px-3 py-2 rounded transition font-medium">Download App</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="regionBtn" onclick="toggleRegionModal()" class="flex items-center gap-2 hover:bg-brand-700 px-3 py-2 rounded transition text-sm font-medium bg-brand-800">
+                    🇵🇭 PHP
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden text-2xl p-1 hover:bg-brand-700 rounded">☰</button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-800 px-4 py-4 space-y-2">
+            <a href="index.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Flights</a>
+            <a href="hotels.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Hotels</a>
+            <a href="deals.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Deals</a>
+            <a href="blog.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Blog</a>
+            <a href="contact.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Contact</a>
+            <a href="download.html" class="block py-2 px-3 hover:bg-brand-700 rounded">Download App</a>
+        </div>
+    </header>
+
+    <!-- Contact Header -->
+    <section class="bg-brand-900 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">Contact Us</h1>
+            <p class="text-white/80 text-lg max-w-2xl mx-auto">We're here to help! Reach out for booking assistance, price inquiries, partnerships, or technical support.</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-12">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                <form id="contactForm" action="YOUR_FORMSPREE_ENDPOINT" method="POST">
+                    <!-- 
+                    ============================================
+                    IMPORTANT: Replace YOUR_FORMSPREE_ENDPOINT 
+                    with your actual Formspree form endpoint.
+                    Get yours at: https://formspree.io/register
+                    Example: https://formspree.io/f/xnqkvpzy
+                    ============================================
+                    -->
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="reason">Reason for Contact</label>
+                        <select id="reasonSelect" name="reason" class="form-select" required>
+                            <option value="">Select a reason...</option>
+                            <option value="booking">Booking assistance</option>
+                            <option value="price">Price inquiry</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="technical">Technical issue</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-input" placeholder="Brief subject of your message" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="message">Message</label>
+                        <textarea id="messageArea" name="message" class="form-textarea" placeholder="How can we help you?" required></textarea>
+                        <p class="text-xs text-gray-500 mt-1">Select a reason above to auto-fill a template, or write your own message.</p>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-bold py-4 rounded-lg transition">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Alternative Contact Methods -->
+            <div class="mt-8 grid md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="text-3xl mb-3">📧</div>
+                    <h3 class="font-bold text-gray-900 mb-1">Email</h3>
+                    <p class="text-sm text-gray-600">support@travelwaygo.com</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="text-3xl mb-3">💬</div>
+                    <h3 class="font-bold text-gray-900 mb-1">Live Chat</h3>
+                    <p class="text-sm text-gray-600">Available 9AM-6PM GMT+8</p>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6 text-center">
+                    <div class="text-3xl mb-3">📱</div>
+                    <h3 class="font-bold text-gray-900 mb-1">Social Media</h3>
+                    <p class="text-sm text-gray-600">@travelwaygo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-2xl font-bold text-center text-gray-900 mb-8">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="faq-item bg-white rounded-lg">
+                    <button class="faq-question px-4 py-4">
+                        <span>How do I track my booking?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer px-4">
+                        <p class="text-gray-600 pb-4">After booking, you'll receive a confirmation email with your booking reference. Use this to track your booking on the airline or hotel's website directly.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg">
+                    <button class="faq-question px-4 py-4">
+                        <span>Can I modify my booking?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer px-4">
+                        <p class="text-gray-600 pb-4">Booking modifications depend on the fare type and provider policies. Contact the airline or hotel directly for changes, or reach out to us for assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-white rounded-lg">
+                    <button class="faq-question px-4 py-4">
+                        <span>What payment methods do you accept?</span>
+                        <span class="faq-icon">▼</span>
+                    </button>
+                    <div class="faq-answer px-4">
+                        <p class="text-gray-600 pb-4">Payment methods vary by booking provider. Most accept credit/debit cards, PayPal, and local payment options. You'll see available methods during checkout.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 border-t border-gray-200 pt-12 pb-6 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="footer-column">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="/assets/img/logo.png" alt="Travelwaygo" class="h-8 w-auto" onerror="this.style.display='none'">
+                        <span class="font-bold text-brand-900 text-xl">Travelwaygo</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Your trusted travel search companion, connecting travelers to the best global deals.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Quick Links
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="index.html" class="hover:text-brand-700 transition">Flights</a></li>
+                        <li><a href="hotels.html" class="hover:text-brand-700 transition">Hotels</a></li>
+                        <li><a href="deals.html" class="hover:text-brand-700 transition">Deals</a></li>
+                        <li><a href="blog.html" class="hover:text-brand-700 transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        Legal
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="privacy.html" class="hover:text-brand-700 transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-brand-700 transition">Terms of Service</a></li>
+                        <li><a href="disclaimer.html" class="hover:text-brand-700 transition">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-header font-bold text-gray-900 mb-2 md:mb-4">
+                        OFW Resources
+                        <span class="footer-icon md:hidden">▼</span>
+                    </h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li><a href="blog-post.html?slug=ofw-guide-dubai" class="hover:text-brand-700 transition">OFW Travel Guide</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-700 transition">Help Center</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 text-center">
+                <p class="text-sm text-gray-500">© 2025 Travelwaygo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Regional Settings Modal -->
+    <div id="regionModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <button onclick="toggleRegionModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 text-2xl leading-none">×</button>
+            <h2 class="text-xl font-bold mb-6">Regional Settings</h2>
+            
+            <div class="mb-4">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Currency</label>
+                <div class="relative">
+                    <input type="text" id="currencyInput" placeholder="Search currency..." onkeyup="filterDropdown('currencyInput', 'currencyList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="currencyList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Country/Region</label>
+                <div class="relative">
+                    <input type="text" id="countryInput" placeholder="Search country..." onkeyup="filterDropdown('countryInput', 'countryList')" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+                    <ul id="countryList" class="hidden border border-gray-200 rounded-lg mt-1 max-h-48 overflow-y-auto bg-white absolute w-full z-10 shadow-lg">
+                    </ul>
+                </div>
+            </div>
+            
+            <button onclick="saveSettings()" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-lg transition">Save Settings</button>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="successPopup" class="popup-overlay hidden">
+        <div class="popup-content">
+            <div class="popup-icon">✓</div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">Message Sent!</h3>
+            <p class="text-gray-600 mb-4">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+            <button onclick="closeSuccessPopup()" class="bg-brand-900 hover:bg-brand-800 text-white px-6 py-2 rounded-lg font-medium transition">Close</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/deals-data.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
